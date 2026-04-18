@@ -71,50 +71,120 @@ VFXSharedResources/
 ├── package.json                         UPM 清单
 ├── LICENSE                              GPL-3.0 协议全文
 ├── ModManager/                          MOD 构建管线配置
-├── Procedural Worlds/Gaia/Water/        Gaia 水体交互资源
-├── Template-Vehicle/FireSound/          武器 / 开火音效模板
-├── VFX--------/                         主特效库
-└── VFX------------/VF-X/Hovl Studio/    Hovl Studio 特效
+├── Procedural Worlds/Gaia/              Gaia 水体交互辅助资源
+├── Template-Vehicle/FireSound/          武器音效模板
+├── VFX--------/
+│   ├── 0VFX-resource/MGI-VFX…/          ★ 391 个 Prefab —— 生产级主特效库
+│   ├── WaterSplash/                     6 个 Prefab —— 载具入水水花
+│   └── 付费-*/、EffectExamples…、…      原始第三方资源包（无 Prefab）
+└── VFX------------/VF-X/Hovl Studio/    Hovl Studio 原始资源（无 Prefab）
 ```
 
 > 以长横线命名的目录（`VFX--------`、`VFX------------`）是**有意保留的历史路径**。它们被原样保留，以确保《装甲纷争》主项目与所有已发布 MOD 对这些资源 GUID 的引用仍然有效。**请不要"整理"它们。**
 
-### 3.1 `ModManager/`
+### 3.1 概览 —— Prefab 到底存在哪里
 
-《装甲纷争》Mod Manager 在构建 AssetBundle / MOD 时所使用的配置资源。
+仓库里有 **398 个 Prefab**，但它们**并不是均匀分布**在各子目录里。几乎所有 Prefab 都集中在一个文件夹下；其他目录要么是单一用途的专项内容，要么只有原始素材：
+
+| 位置 | Prefab 数 | 作用 |
+|---|---:|---|
+| `VFX--------/0VFX-resource/MGI-VFX…/` | **391** | **MGI VFX** —— 主游戏和 MOD 共用的自研生产级特效库 |
+| `VFX--------/WaterSplash/` | 6 | 独立的水花变体 |
+| `Template-Vehicle/FireSound/特效包音效/` | 1 | Wwise 击杀音效触发 Prefab |
+| 其他 `VFX--------/付费-…`、`EffectExamples…`、`ErbGameArt…`、`FT_ExplosionMaster…`、以及 `VFX------------/VF-X/Hovl Studio/` | 0 | **原始第三方资源包** —— 只有贴图、材质、FBX、Shader |
+
+> **各资源包之间是相互隔离的。** MGI 的 Prefab **不会**引用第三方资源包里的任何内容，第三方资源包彼此之间也不互相引用。如果你想在 MOD 里使用 KriptoFX 的火花或 FT 的爆炸模型，需要**自己**基于这些原始素材制作 Prefab。
+
+### 3.2 `0VFX-resource/MGI-VFX…/` —— 生产级主特效库（391 个 Prefab）
+
+自研主特效库按"**武器类型 × 作用表面**"组织，每个类别内部再提供尺寸变体：
+
+| 子目录 | 用途 |
+|---|---|
+| `VFX——坦克爆炸—————/` | 坦克爆炸 |
+| `VFX——坦克着火—————/` | 坦克着火 / 燃烧状态 |
+| `VFX——导弹———————/` | 导弹发射 / 尾焰 |
+| `VFX——机炮和爆炸————/` | 机炮 / 小口径连发爆炸 |
+| `VFX——炮口烟雾—————/` | 炮口火光与烟雾 |
+| `VFX——炮弹地面爆炸———/` | 炮弹命中 —— 地面 |
+| `VFX——炮弹水面爆炸———/` | 炮弹命中 —— 水面 |
+| `VFX——炮弹装甲爆炸———/` | 炮弹命中 —— 装甲 |
+| `VFX——通用炮弹—————/` | 通用 / 共享的炮弹特效 |
+| `VFX——特殊武器—————/` | 特殊武器（激光等） |
+| `拖尾——尾尘/` | 弹道拖尾 / 扬尘 |
+| `VFX模型资源———————/` | 被特效 Prefab 引用的模型 |
+| `!Distortion(Delete for Mobile)/` | 热扰动特效 —— **移动端打包时请整个删除** |
+
+**尺寸分级。** 在每个类别内，Prefab 与材质使用以下后缀表示尺寸：
+
+- `-B` —— Big（大）
+- `-M` —— Medium（中，同时也是**移动端优化档**）
+- `-S` —— Small（小）
+
+例：同一种穿甲弹地面命中特效会提供 `AP-HitOnGround-B.prefab` / `-M.prefab` / `-S.prefab` 三个尺寸。
+
+**共享的 Shader Graph 基础。** 所有 MGI Prefab 都渲染自 `0VFX-resource/0MGIVFX/!MGI-Shaders/` 目录下的 5 个自研 Shader Graph：
+
+| Shader | 用途 |
+|---|---|
+| `MGIParticlePublic.shadergraph` | 通用粒子基础 |
+| `MGIExplosivePublic.shadergraph` | 主要爆炸粒子 |
+| `MGIExplosiveWave.shadergraph` | 冲击波扭曲 |
+| `MGILaserShaderGraph.shadergraph` | 激光 / 光束 |
+| `MGIPBRMetallic.shadergraph` | 碎片模型 PBR |
+
+如果你想把某个 MGI Prefab 移植到其他项目，这 5 个 Shader 是必须一起带过去的硬依赖。
+
+### 3.3 `VFX--------/WaterSplash/` （6 个 Prefab）
+
+独立的载具入水水花变体，提供大 / 中 / 小三种尺寸的飞溅与涟漪效果。材质与贴图位于 `WaterSplash/FBX/Materials/`，**只**被这 6 个 Prefab 使用。
+
+### 3.4 `Template-Vehicle/FireSound/特效包音效/` （1 个 Prefab + 音频）
+
+供载具 MOD 直接引用的武器反馈音效模板，省去每个 MOD 重复打包相同音频：
+
+- `击杀音效.prefab` —— 击杀音效触发 Prefab，触发 Wwise 事件 `event:/MGI_VFX_effects/Other/KillSound`，可通过 `VfxSize` 参数调节规模
+- `通用暴击音效.mp3` —— 通用暴击音效
+
+（另有一个 `Hit_FX_Gauss_v1.wav` 位于 Sci-Fi 原始资源包中，详见 §3.5。）
+
+### 3.5 原始第三方资源包（无 Prefab）
+
+这些目录**只包含原始素材** —— 贴图、材质、FBX、偶尔还有 Shader —— 来自《装甲纷争》生态中以前付费 MOD 使用过的第三方资源包。没有在其上构建任何 Prefab，保留它们是为了给想基于原始素材自制特效的 MOD 作者提供参考素材。
+
+| 目录 | 来源 | 内容 |
+|---|---|---|
+| `VFX--------/付费-SciFi-VFX/` | Forge3D / Sci-Fi RTS 片段 | 爆炸贴图；`Hit_FX_Gauss_v1.wav` |
+| `VFX--------/付费-VFXModernGunEffects/` | 现代武器炮口 / 命中特效包 | 贴图、材质 |
+| `VFX--------/付费-nuclear核弹/` | Hovl Studio —— 大型爆炸 | 模型、材质、2 个 Shader Graph（`URP_Add_CG`、`URP_SoftNoise`） |
+| `VFX--------/付费-星球大战火花KriptoFX/` | KriptoFX Realistic Effects Pack v4 | 火花贴图、1 个传统 `.shader`（`RFX4_LightningMobile`） |
+| `VFX--------/EffectExamples导弹尾焰，坦克火19.12.25/` | 社区导弹 / 坦克火焰样例 | 贴图 + 材质 |
+| `VFX--------/ErbGameArt优秀/` | ErbGameArt 精选 | 贴图 |
+| `VFX--------/FT_ExplosionMaster_Vol01-ra特效/` | FT Explosion Master Vol. 01 | FBX 模型 + 贴图 |
+| `VFX------------/VF-X/Hovl Studio/` | Hovl Studio —— 3D Fire & Realistic Explosions | 材质、贴图、1 个传统 Shader、FBX |
+
+> 子目录前缀 `付费-`（字面意思是 *"paid-"*）只是**历史命名**：这些目录以它们当年服务的付费 MOD 命名。本仓库中的所有内容均以 GPL-3.0 协议开源，无论前缀是什么，**都无需付费即可使用**。
+
+### 3.6 `ModManager/` —— MOD 构建管线配置
+
+《装甲纷争》Mod Manager 在构建 AssetBundle / MOD 时使用的配置资源。
 
 | 资源 | 用途 |
 |---|---|
 | `ShaderCollectionData.asset` | 声明 MOD 需要一并打包的 Shader 集合，确保共享材质在运行时能正确渲染。构建 MOD 时请引用该资源，避免共享 Shader 被剔除。 |
 | `VFX-SoundBankBuildPiplineData.asset` | 声明共享特效所依赖的音频 SoundBank 列表，MOD 音频打包流程会读取该资源来决定需要打包哪些 Bank。 |
 
-### 3.2 `Procedural Worlds/Gaia/Water/`
+### 3.7 `Procedural Worlds/Gaia/`
 
-源自 Procedural Worlds **Gaia** 工具链的水体交互资源，用于载具入水水花与地形水体渲染。
+源自 Procedural Worlds **Gaia** 工具链的水体交互辅助资源，被水花 / 地形水体渲染引用。自身不包含任何 Prefab，只是被其他 Prefab 使用的材质与贴图。
 
-### 3.3 `Template-Vehicle/FireSound/`
+### 3.8 值得了解的命名约定
 
-武器 / 开火音效的模板资源，载具 MOD 可以直接引用，避免每个 MOD 都重复打包同一份音频。
-
-### 3.4 `VFX--------/` — 主特效库
-
-| 子目录 | 内容 |
-|---|---|
-| `0VFX-resource/` | **MGI VFX** —— 为《装甲纷争》自研的粒子特效与贴图。 |
-| `EffectExamples导弹尾焰，坦克火19.12.25/` | 导弹尾焰与坦克开火等特效示例。 |
-| `ErbGameArt优秀/` | 精选自 ErbGameArt 的特效。 |
-| `FT_ExplosionMaster_Vol01-ra特效/` | 来自 FT Explosion Master Vol. 01 的爆炸特效。 |
-| `WaterSplash/` | 用于载具入水 / 激起水花的粒子特效。 |
-| `付费-SciFi-VFX/` | 以前在《装甲纷争》付费 MOD 中使用的科幻特效。 |
-| `付费-VFXModernGunEffects/` | 现代武器的炮口 / 命中特效。 |
-| `付费-nuclear核弹/` | 核爆 / 大型爆炸特效。 |
-| `付费-星球大战火花KriptoFX/` | 来自 KriptoFX 的火花 / 能量特效。 |
-
-> 子目录前缀 `付费-`（字面意思是 *"paid-"*）只是**历史命名**：这些资源过去曾在《装甲纷争》付费 MOD 中使用，保留前缀是为了维持 GUID 引用不变。它**不意味着需要付费才能使用** —— 本仓库中的所有内容均以 GPL-3.0 协议开源。
-
-### 3.5 `VFX------------/VF-X/Hovl Studio/`
-
-来自 **Hovl Studio** 的粒子特效，作为自研特效的补充。
+- **`!` 前缀**（目录或 Prefab）—— 特殊 / 条件性目录。例如 `!MGI-Shaders/` 存放依赖 Shader，`!Distortion(Delete for Mobile)/` 是移动端剥离标记。
+- **`0` 前缀** —— 强制在 Project 窗口里按字母序排到最前面（如 `0VFX-resource/`、`0MGIVFX/`）。
+- **中文目录里的破折号 `——`** 只是视觉分隔符，不是结构上的分隔符。
+- **Prefab / 材质后缀 `-B` / `-M` / `-S`** —— Big / Medium / Small 三档尺寸。`-M` 同时也是移动端优化档。
+- **顶层路径里的长横线**（`VFX--------`、`VFX------------`）是历史遗留 GUID 路径 —— 请原样保留。
 
 ## 4. 在 MOD 中使用资源
 

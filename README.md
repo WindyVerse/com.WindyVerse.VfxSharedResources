@@ -70,51 +70,121 @@ Once resolved, the package mounts at `Packages/Panzer War VFX Shared Resources/`
 VFXSharedResources/
 ├── package.json                         UPM manifest
 ├── LICENSE                              GPL-3.0 full text
-├── ModManager/                          Build-pipeline configs for mods
-├── Procedural Worlds/Gaia/Water/        Water-interaction assets (Gaia)
-├── Template-Vehicle/FireSound/          Shared weapon / fire sound templates
-├── VFX--------/                         Main VFX library
-└── VFX------------/VF-X/Hovl Studio/    Hovl Studio effects
+├── ModManager/                          Mod build-pipeline configs
+├── Procedural Worlds/Gaia/              Water-interaction helpers
+├── Template-Vehicle/FireSound/          Weapon-feedback audio templates
+├── VFX--------/
+│   ├── 0VFX-resource/MGI-VFX…/          ★ 391 prefabs — production library
+│   ├── WaterSplash/                     6 prefabs — vehicle-water splashes
+│   └── 付费-*/, EffectExamples…, …      Raw source asset packs (no prefabs)
+└── VFX------------/VF-X/Hovl Studio/    Hovl Studio raw assets (no prefabs)
 ```
 
-> The folder names with long runs of dashes (`VFX--------`, `VFX------------`) are intentional legacy paths. They are preserved verbatim so that every asset GUID referenced by the main Panzer War project and by existing mods continues to resolve. **Do not tidy them up.**
+> The folder names with long runs of dashes (`VFX--------`, `VFX------------`) are intentional legacy paths, preserved verbatim so every asset GUID referenced by the main Panzer War project and by existing mods continues to resolve. **Do not tidy them up.**
 
-### 3.1 `ModManager/`
+### 3.1 At a glance — where the prefabs actually live
+
+The repository ships **398 prefabs**, but they are not evenly spread across the sub-folders. One folder holds the production library; the rest is either specialised single-purpose content or raw source material:
+
+| Location | Prefabs | Role |
+|---|---:|---|
+| `VFX--------/0VFX-resource/MGI-VFX…/` | **391** | **MGI VFX** — the in-house production library used by the game and by mods |
+| `VFX--------/WaterSplash/` | 6 | Self-contained water-splash variants |
+| `Template-Vehicle/FireSound/特效包音效/` | 1 | Wwise kill-sound trigger prefab |
+| All other `VFX--------/付费-…`, `EffectExamples…`, `ErbGameArt…`, `FT_ExplosionMaster…`, and `VFX------------/VF-X/Hovl Studio/` | 0 | **Raw source asset packs** — textures, materials, FBX, shaders only |
+
+> **Asset packs are siloed.** MGI prefabs do **not** cross-reference assets from the third-party source packs, and the source packs do not reference each other either. If you want to use sparks from KriptoFX or an explosion mesh from FT in your mod, you will need to author your own prefab on top of the source assets.
+
+### 3.2 `0VFX-resource/MGI-VFX…/` — the production library (391 prefabs)
+
+The in-house library is organised **by weapon type and by impact surface**, with size variants inside each category.
+
+| Sub-folder | Purpose |
+|---|---|
+| `VFX——坦克爆炸—————/` | Tank explosions |
+| `VFX——坦克着火—————/` | Tank burning / on-fire states |
+| `VFX——导弹———————/` | Missile launches & trails |
+| `VFX——机炮和爆炸————/` | Autocannon / small-calibre bursts |
+| `VFX——炮口烟雾—————/` | Muzzle flash & smoke |
+| `VFX——炮弹地面爆炸———/` | Shell impact — ground |
+| `VFX——炮弹水面爆炸———/` | Shell impact — water |
+| `VFX——炮弹装甲爆炸———/` | Shell impact — armour |
+| `VFX——通用炮弹—————/` | Generic / shared shell effects |
+| `VFX——特殊武器—————/` | Special weapons (laser etc.) |
+| `拖尾——尾尘/` | Projectile trails / dust |
+| `VFX模型资源———————/` | Meshes referenced by the effect prefabs |
+| `!Distortion(Delete for Mobile)/` | Heat-distortion effects — **delete this folder when building for mobile** |
+
+**Size tiers.** Within each category, prefabs and materials use suffixes for scale:
+
+- `-B` — Big
+- `-M` — Medium (also the mobile-optimised tier)
+- `-S` — Small
+
+Example: `AP-HitOnGround-B.prefab` / `-M.prefab` / `-S.prefab` for the three scales of the same armour-piercing ground-hit effect.
+
+**Shared Shader Graph base.** All MGI prefabs render through five in-house Shader Graph shaders in `0VFX-resource/0MGIVFX/!MGI-Shaders/`:
+
+| Shader | Role |
+|---|---|
+| `MGIParticlePublic.shadergraph` | Generic particle base |
+| `MGIExplosivePublic.shadergraph` | Main explosion particle shader |
+| `MGIExplosiveWave.shadergraph` | Shockwave distortion |
+| `MGILaserShaderGraph.shadergraph` | Laser / beam |
+| `MGIPBRMetallic.shadergraph` | PBR for debris meshes |
+
+If you port an MGI prefab into another project, these five shaders are the hard dependency set that must go with it.
+
+### 3.3 `VFX--------/WaterSplash/` (6 prefabs)
+
+Self-contained splash variants for vehicle-water interaction — Big / Medium / Small in both splash and ripple flavours. Materials and textures live under `WaterSplash/FBX/Materials/` and are used only by these six prefabs.
+
+### 3.4 `Template-Vehicle/FireSound/特效包音效/` (1 prefab + audio)
+
+Weapon-feedback audio templates that vehicle mods can reference directly instead of shipping their own copies:
+
+- `击杀音效.prefab` — kill-sound event prefab; triggers the Wwise event `event:/MGI_VFX_effects/Other/KillSound` with a `VfxSize` parameter
+- `通用暴击音效.mp3` — generic critical-hit sound
+
+(A second audio clip, `Hit_FX_Gauss_v1.wav`, lives inside the Sci-Fi source pack — see §3.5.)
+
+### 3.5 Source asset packs (no prefabs)
+
+These folders contain **raw source material only** — textures, materials, FBX meshes, occasionally shaders — from third-party packs that were historically used inside paid Panzer War mods. No prefabs are authored on top; they are included as reference material for modders who want to build their own effects from the source assets.
+
+| Folder | Origin | Contents |
+|---|---|---|
+| `VFX--------/付费-SciFi-VFX/` | Forge3D / Sci-Fi RTS fragments | Explosion textures; `Hit_FX_Gauss_v1.wav` |
+| `VFX--------/付费-VFXModernGunEffects/` | Modern-gun muzzle / impact pack | Textures, materials |
+| `VFX--------/付费-nuclear核弹/` | Hovl Studio — large-scale explosions | Models, materials, 2 Shader Graph shaders (`URP_Add_CG`, `URP_SoftNoise`) |
+| `VFX--------/付费-星球大战火花KriptoFX/` | KriptoFX Realistic Effects Pack v4 | Spark textures, 1 legacy `.shader` (`RFX4_LightningMobile`) |
+| `VFX--------/EffectExamples导弹尾焰，坦克火19.12.25/` | Community missile / tank-fire samples | Textures + materials |
+| `VFX--------/ErbGameArt优秀/` | ErbGameArt curated | Textures |
+| `VFX--------/FT_ExplosionMaster_Vol01-ra特效/` | FT Explosion Master Vol. 01 | FBX meshes + textures |
+| `VFX------------/VF-X/Hovl Studio/` | Hovl Studio — 3D Fire & Realistic Explosions | Materials, textures, 1 standard shader, FBX |
+
+> The `付费-` (literally *"paid-"*) prefix is **historical naming only** — the folders are named after the paid mods they originally served. Everything in this repository is released under GPL-3.0 regardless of prefix; you never need to pay to use any of it.
+
+### 3.6 `ModManager/` — mod build-pipeline configs
 
 Configuration assets consumed by the Panzer War Mod Manager when building AssetBundles / mods.
 
 | Asset | Purpose |
 |---|---|
-| `ShaderCollectionData.asset` | Declares the shader set that must ship with every mod so that shared materials render correctly at runtime. Reference this asset in your mod-build settings to prevent shared shaders from being stripped. |
-| `VFX-SoundBankBuildPiplineData.asset` | Declares the audio SoundBanks the shared VFX depend on, so that the mod audio pipeline packs the correct banks. |
+| `ShaderCollectionData.asset` | Declares the shader set that must ship with every mod so shared materials render correctly at runtime. Reference it from your mod-build settings to prevent shared shaders from being stripped. |
+| `VFX-SoundBankBuildPiplineData.asset` | Declares the audio SoundBanks the shared VFX depend on, so the mod audio pipeline packs the correct banks. |
 
-### 3.2 `Procedural Worlds/Gaia/Water/`
+### 3.7 `Procedural Worlds/Gaia/`
 
-Water-interaction assets derived from the Procedural Worlds **Gaia** toolset, used by vehicle-water splashes and terrain water rendering.
+Water-interaction helpers derived from the Procedural Worlds **Gaia** toolset, referenced by the splash/terrain-water path. No prefabs of its own — just materials and textures consumed elsewhere.
 
-### 3.3 `Template-Vehicle/FireSound/`
+### 3.8 Naming conventions worth knowing
 
-Template weapon / fire-sound resources that vehicle mods can reference directly — so that every mod does not have to ship its own copy of the same audio.
-
-### 3.4 `VFX--------/` — main VFX library
-
-| Sub-folder | Contents |
-|---|---|
-| `0VFX-resource/` | **MGI VFX** — in-house particle effects and textures authored specifically for Panzer War. |
-| `EffectExamples导弹尾焰，坦克火19.12.25/` | Missile trails and tank-fire effect samples. |
-| `ErbGameArt优秀/` | Curated effects sourced from ErbGameArt. |
-| `FT_ExplosionMaster_Vol01-ra特效/` | Explosions from FT Explosion Master Vol. 01. |
-| `WaterSplash/` | Water-splash particles used by vehicle-water interactions. |
-| `付费-SciFi-VFX/` | Sci-fi effects historically used in paid Panzer War mods. |
-| `付费-VFXModernGunEffects/` | Modern-gun muzzle and impact effects. |
-| `付费-nuclear核弹/` | Nuclear / large-scale explosion effects. |
-| `付费-星球大战火花KriptoFX/` | Spark / energy effects from KriptoFX. |
-
-> The `付费-` prefix (literally *"paid-"*) is **historical naming only**. These folders were originally used by paid mods inside the Panzer War ecosystem; the prefix is kept so that GUID references remain valid. It does **not** mean the content costs money to use — everything in this repository is released under GPL-3.0.
-
-### 3.5 `VFX------------/VF-X/Hovl Studio/`
-
-Particle effects from **Hovl Studio**, complementing the in-house library.
+- **`!` prefix** on folders or prefabs — special / conditional category (e.g. `!MGI-Shaders/` holds the dependency shaders; `!Distortion(Delete for Mobile)/` is the mobile-strip flag).
+- **`0` prefix** — forces alphabetical sort to the top of the Project window (e.g. `0VFX-resource/`, `0MGIVFX/`).
+- **Em-dashes (`——`)** in Chinese folder names are visual separators only, not structural delimiters.
+- **Size suffixes `-B` / `-M` / `-S`** on prefab and material filenames — Big / Medium / Small. `-M` also functions as the mobile-optimised tier.
+- **Long dashes in top-level paths** (`VFX--------`, `VFX------------`) are legacy GUID paths — preserve verbatim.
 
 ## 4. Using the assets in a mod
 
