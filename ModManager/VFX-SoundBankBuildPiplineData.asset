@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -529729842, guid: 0512a3c011ce1c84db3d9ccc1f4d6d2e, type: 3}
+  m_Name: VFX-SoundBankBuildPiplineData
+  m_EditorClassIdentifier: 
+  comment: "\u9AD8\u7EA7\u7279\u6548\u5305\u97F3\u6548"
+  desktopSoundBankPath: 
+  mobileSoundBankPath: 
+  configs:
+  - soundBankConfig: {fileID: 11400000, guid: bc7bfd7aa3d652a448e6cd65d25e5535, type: 2}
+    desktopSoundBankPath: ../VFXURPFmod/Build/Desktop/mgi_vfx_effects.bank
+    mobileSoundBankPath: ../VFXURPFmod/Build/Mobile/mgi_vfx_effects.bank

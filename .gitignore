@@ -1,0 +1,22 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+
+# Unity project junk (this is a UPM package, not a full project — keep them out just in case)
+Library/
+Temp/
+Logs/
+obj/
+Build/
+Builds/
+UserSettings/

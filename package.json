@@ -1,0 +1,13 @@
+{
+  "name": "com.windyverse.vfxsharedresources",
+  "version": "1.0.0",
+  "displayName": "Panzer War VFX Shared Resources",
+  "description": "Shared VFX configurations, SoundBank build pipeline data, shader collections, and built-in models used by Panzer War and its mod ecosystem.",
+  "keywords": [],
+  "samples": [],
+  "author": {
+    "name": "WindyVerse Pte. Ltd.",
+    "email": "message@windyverse.net",
+    "url": "https://www.windyverse.net"
+  }
+}

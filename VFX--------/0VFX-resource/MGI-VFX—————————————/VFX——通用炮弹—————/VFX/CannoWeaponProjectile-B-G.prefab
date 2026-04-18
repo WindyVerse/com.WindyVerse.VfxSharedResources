@@ -1,0 +1,234 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &611590392870655257
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 611590392870969721}
+  - component: {fileID: 7259878682805137130}
+  - component: {fileID: 974706728170296402}
+  m_Layer: 0
+  m_Name: CannoWeaponProjectile-B-G
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &611590392870969721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611590392870655257}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7834912992564324856}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7259878682805137130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611590392870655257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1814101033, guid: 0512a3c011ce1c84db3d9ccc1f4d6d2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 144939580763504622}
+  vfxTailer: {fileID: 7530907207444669611, guid: 38131c4d9f7dee0419146fc001c91e7a,
+    type: 3}
+  lifeTime: 1
+  delay: 0.005
+--- !u!114 &974706728170296402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611590392870655257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -195536847, guid: 0512a3c011ce1c84db3d9ccc1f4d6d2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particleSystems:
+  - {fileID: 6216907947935436694}
+  - {fileID: 8219908413143131984}
+  fmodPlayComponents: []
+  gameObjects:
+  - {fileID: 611590392870655257}
+  - {fileID: 144939580763504622}
+  - {fileID: 7459432567553978572}
+  preInitVersion: 1
+  weaponProjectiles:
+  - {fileID: 144939580763504622}
+--- !u!1001 &8777844163558682090
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 611590392870969721}
+    m_Modifications:
+    - target: {fileID: 388327828617305949, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 847751935900682938, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 847751935900682938, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startSizeY.scalar
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 847751935900682938, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.42352942
+      objectReference: {fileID: 0}
+    - target: {fileID: 847751935900682938, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 847751935900682938, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.13725491
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 15.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3429436232790712956, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3429436232790712956, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.42366305
+      objectReference: {fileID: 0}
+    - target: {fileID: 3429436232790712956, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3429436232790712956, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.1372549
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561571788891679088, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8922694113722880516, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+        type: 3}
+      propertyPath: m_Name
+      value: Projectile
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14, type: 3}
+--- !u!1 &144939580763504622 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8922694113722880516, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+    type: 3}
+  m_PrefabInstance: {fileID: 8777844163558682090}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6216907947935436694 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3429436232790712956, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+    type: 3}
+  m_PrefabInstance: {fileID: 8777844163558682090}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7459432567553978572 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2185390030802804006, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+    type: 3}
+  m_PrefabInstance: {fileID: 8777844163558682090}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7834912992564324856 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1543073419527259154, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+    type: 3}
+  m_PrefabInstance: {fileID: 8777844163558682090}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8219908413143131984 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 847751935900682938, guid: 1e1b1e7eec7b3864b9ac5fda0cbcbf14,
+    type: 3}
+  m_PrefabInstance: {fileID: 8777844163558682090}
+  m_PrefabAsset: {fileID: 0}
