@@ -222,5 +222,5 @@ GPL-3.0 是一个**强 Copyleft（著佐权）**协议，通俗地说：
 ## 7. 联系方式
 
 - **作者：** WindyVerse Pte. Ltd.
-- **官网：** <https://www.windyverse.net>
+- **官网：** <https://windyverse.net>
 - **邮箱：** <message@windyverse.net>

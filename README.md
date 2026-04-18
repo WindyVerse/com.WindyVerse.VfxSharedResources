@@ -222,5 +222,5 @@ If this is not compatible with your use case, please do not use this package.
 ## 7. Contact
 
 - **Author:** WindyVerse Pte. Ltd.
-- **Website:** <https://www.windyverse.net>
+- **Website:** <https://windyverse.net>
 - **Email:** <message@windyverse.net>
