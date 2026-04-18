@@ -90,7 +90,7 @@ VFXSharedResources/
 |---|---:|---|
 | `VFX--------/0VFX-resource/MGI-VFX…/` | **391** | **MGI VFX** —— 主游戏和 MOD 共用的自研生产级特效库 |
 | `VFX--------/WaterSplash/` | 6 | 独立的水花变体 |
-| `Template-Vehicle/FireSound/特效包音效/` | 1 | Wwise 击杀音效触发 Prefab |
+| `Template-Vehicle/FireSound/特效包音效/` | 1 | FMOD 击杀音效触发 Prefab |
 | 其他 `VFX--------/付费-…`、`EffectExamples…`、`ErbGameArt…`、`FT_ExplosionMaster…`、以及 `VFX------------/VF-X/Hovl Studio/` | 0 | **原始第三方资源包** —— 只有贴图、材质、FBX、Shader |
 
 > **各资源包之间是相互隔离的。** MGI 的 Prefab **不会**引用第三方资源包里的任何内容，第三方资源包彼此之间也不互相引用。如果你想在 MOD 里使用 KriptoFX 的火花或 FT 的爆炸模型，需要**自己**基于这些原始素材制作 Prefab。
@@ -143,7 +143,7 @@ VFXSharedResources/
 
 供载具 MOD 直接引用的武器反馈音效模板，省去每个 MOD 重复打包相同音频：
 
-- `击杀音效.prefab` —— 击杀音效触发 Prefab，触发 Wwise 事件 `event:/MGI_VFX_effects/Other/KillSound`，可通过 `VfxSize` 参数调节规模
+- `击杀音效.prefab` —— 击杀音效触发 Prefab，触发 FMOD 事件 `event:/MGI_VFX_effects/Other/KillSound`，可通过 `VfxSize` 参数调节规模
 - `通用暴击音效.mp3` —— 通用暴击音效
 
 （另有一个 `Hit_FX_Gauss_v1.wav` 位于 Sci-Fi 原始资源包中，详见 §3.5。）
@@ -181,7 +181,6 @@ VFXSharedResources/
 ### 3.8 值得了解的命名约定
 
 - **`!` 前缀**（目录或 Prefab）—— 特殊 / 条件性目录。例如 `!MGI-Shaders/` 存放依赖 Shader，`!Distortion(Delete for Mobile)/` 是移动端剥离标记。
-- **`0` 前缀** —— 强制在 Project 窗口里按字母序排到最前面（如 `0VFX-resource/`、`0MGIVFX/`）。
 - **中文目录里的破折号 `——`** 只是视觉分隔符，不是结构上的分隔符。
 - **Prefab / 材质后缀 `-B` / `-M` / `-S`** —— Big / Medium / Small 三档尺寸。`-M` 同时也是移动端优化档。
 - **顶层路径里的长横线**（`VFX--------`、`VFX------------`）是历史遗留 GUID 路径 —— 请原样保留。

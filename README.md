@@ -90,7 +90,7 @@ The repository ships **398 prefabs**, but they are not evenly spread across the 
 |---|---:|---|
 | `VFX--------/0VFX-resource/MGI-VFX…/` | **391** | **MGI VFX** — the in-house production library used by the game and by mods |
 | `VFX--------/WaterSplash/` | 6 | Self-contained water-splash variants |
-| `Template-Vehicle/FireSound/特效包音效/` | 1 | Wwise kill-sound trigger prefab |
+| `Template-Vehicle/FireSound/特效包音效/` | 1 | FMOD kill-sound trigger prefab |
 | All other `VFX--------/付费-…`, `EffectExamples…`, `ErbGameArt…`, `FT_ExplosionMaster…`, and `VFX------------/VF-X/Hovl Studio/` | 0 | **Raw source asset packs** — textures, materials, FBX, shaders only |
 
 > **Asset packs are siloed.** MGI prefabs do **not** cross-reference assets from the third-party source packs, and the source packs do not reference each other either. If you want to use sparks from KriptoFX or an explosion mesh from FT in your mod, you will need to author your own prefab on top of the source assets.
@@ -143,7 +143,7 @@ Self-contained splash variants for vehicle-water interaction — Big / Medium / 
 
 Weapon-feedback audio templates that vehicle mods can reference directly instead of shipping their own copies:
 
-- `击杀音效.prefab` — kill-sound event prefab; triggers the Wwise event `event:/MGI_VFX_effects/Other/KillSound` with a `VfxSize` parameter
+- `击杀音效.prefab` — kill-sound event prefab; triggers the FMOD event `event:/MGI_VFX_effects/Other/KillSound` with a `VfxSize` parameter
 - `通用暴击音效.mp3` — generic critical-hit sound
 
 (A second audio clip, `Hit_FX_Gauss_v1.wav`, lives inside the Sci-Fi source pack — see §3.5.)
@@ -181,7 +181,6 @@ Water-interaction helpers derived from the Procedural Worlds **Gaia** toolset, r
 ### 3.8 Naming conventions worth knowing
 
 - **`!` prefix** on folders or prefabs — special / conditional category (e.g. `!MGI-Shaders/` holds the dependency shaders; `!Distortion(Delete for Mobile)/` is the mobile-strip flag).
-- **`0` prefix** — forces alphabetical sort to the top of the Project window (e.g. `0VFX-resource/`, `0MGIVFX/`).
 - **Em-dashes (`——`)** in Chinese folder names are visual separators only, not structural delimiters.
 - **Size suffixes `-B` / `-M` / `-S`** on prefab and material filenames — Big / Medium / Small. `-M` also functions as the mobile-optimised tier.
 - **Long dashes in top-level paths** (`VFX--------`, `VFX------------`) are legacy GUID paths — preserve verbatim.
